@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DailyUS Picks | Cars, Tech, Home & Everyday Gear</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #182026;
+      --muted: #5c6b73;
+      --accent: #0f62fe;
+      --accent-dark: #0043ce;
+      --border: #e1e6eb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .logo span { color: var(--accent); }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    nav a:hover { color: var(--accent); }
+
+    .disclosure-bar {
+      background: #eef4ff;
+      color: #1c3d7a;
+      text-align: center;
+      font-size: 0.82rem;
+      padding: 8px 16px;
+      border-bottom: 1px solid #d5e4ff;
+    }
+    .disclosure-bar a { color: #0f62fe; font-weight: 600; }
+
+    .hero {
+      max-width: 1120px;
+      margin: 28px auto 12px;
+      padding: 36px 24px;
+      background: linear-gradient(135deg, #101828, #1d2939);
+      color: #fff;
+      border-radius: 14px;
+      text-align: center;
+    }
+    .hero h1 { font-size: clamp(1.6rem, 3.5vw, 2.3rem); margin-bottom: 10px; }
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto;
+      color: #d0d5dd;
+      font-size: 1rem;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 18px 48px;
+    }
+
+    .section-title {
+      margin: 34px 0 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .section-title h2 { font-size: 1.3rem; }
+    .section-title span { color: var(--muted); font-size: 0.88rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: #eef4ff;
+      padding: 3px 8px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
+    .code-box {
+      font-size: 0.8rem;
+      background: #f3f4f6;
+      border: 1px dashed #c7cdd4;
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      color: #374151;
+    }
+    .btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .btn:hover { background: var(--accent-dark); }
+
+    .info-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-top: 24px;
+    }
+    .info-section h2 { font-size: 1.15rem; margin-bottom: 8px; }
+    .info-section p { font-size: 0.92rem; color: var(--muted); margin-bottom: 8px; }
+
+    footer {
+      background: #101828;
+      color: #d0d5dd;
+      padding: 28px 18px;
+      font-size: 0.85rem;
+    }
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-links a {
+      color: #d0d5dd;
+      text-decoration: none;
+      margin-right: 14px;
+    }
+    .footer-links a:hover { color: #fff; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="logo">DailyUS<span>Picks</span></a>
+      <nav>
+        <a href="#cars">Cars & Auto</a>
+        <a href="#tech">Daily Tech</a>
+        <a href="#home">Home & Kitchen</a>
+        <a href="#essentials">Everyday Essentials</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="disclosure-bar">
+    Affiliate Disclosure: We may earn a commission from qualifying purchases made through links or promo codes on this site at no extra cost to you.
+    <a href="#disclosure">Learn more</a>
+  </div>
+
+  <section class="hero">
+    <h1>Practical Picks for US Drivers, Homes & Daily Life</h1>
+    <p>Independent guides, curated deals, and promo codes for cars, auto gear, everyday tech, and home essentials trusted by US shoppers.</p>
+  </section>
+
+  <main>
+
+    <!-- CARS & AUTO -->
+    <div class="section-title" id="cars">
+      <h2>Cars & Auto</h2>
+      <span>Buying tools, parts & daily driving gear</span>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <span class="badge">Car Buying</span>
+          <h3>Compare Used Cars & Trade-In Values</h3>
+          <p>Check local US dealer pricing, vehicle history estimates, and instant trade-in quotes before you buy.</p>
+        </div>
+        <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">Check Prices</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge">Driving Gear</span>
+          <h3>4K Dash Cams & Parking Protection</h3>
+          <p>Clear day-and-night video recording for daily commutes, highway driving, and insurance peace of mind.</p>
+          <div class="code-box">Promo Code: <strong>SAVE10</strong> (update when approved)</div>
+        </div>
+        <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">View Deals</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge">Emergency Kit</span>
+          <h3>Portable Jump Starters & Tire Inflators</h3>
+          <p>Compact glove-box tools that jump-start dead batteries, top off tires, and double as USB power banks.</p>
+        </div>
+        <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">Check Price</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge">Parts & Tools</span>
+          <h3>OBD2 Scanners & Car Care Kits</h3>
+          <p>Read check-engine codes at home and keep paint and interiors clean with beginner-friendly detailing kits.</p>
+        </div>
+        <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">Browse Gear</a>
+      </article>
+    </div>
+
+    <!-- DAILY TECH -->
+    <div class="section-title" id="tech">
+      <h2>Daily Tech</h2>
+      <span>Charging, audio & travel accessories</span>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <span class="badge">Charging</span>
+          <h3>Fast USB-C Cables & Power Banks</h3>
+          <p>Reliable portable chargers and braided cables built to keep phones and laptops powered all day.</p>
+        </div>
+        <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">Check Price</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge">Audio</span>
+          <h3>Wireless Earbuds & Car Bluetooth Adapters</h3>
+          <p>Hands-free calling, workout audio, and easy wireless upgrades for older car stereos.</p>
+        </div>
+        <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">View Deals</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge">Phone Mounts</span>
+          <h3>MagSafe & Dashboard Phone Mounts</h3>
+          <p>Sturdy one-hand phone holders for safer GPS navigation on rough roads and daily commutes.</p>
+        </div>
+        <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">Check Price</a>
+      </article>
+    </div>
+
+    <!-- HOME & KITCHEN -->
+    <div class="section-title" id="home">
+      <h2>Home & Kitchen</h2>
+      <span>Work-from-home & daily comfort</span>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <span class="badge">Drinkware</span>
+          <h3>Insulated Tumblers & Travel Mugs</h3>
+          <p>Keep coffee hot and water ice-cold through long drives, gym sessions, and office hours.</p>
+        </div>
+        <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">Check Price</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge">Workspace</span>
+          <h3>Desk Organizers & Ergonomic Support</h3>
+          <p>Simple lighting, cable trays, and lumbar cushions designed for comfortable home offices.</p>
+        </div>
+        <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">View Deals</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge">Kitchen</span>
+          <h3>Everyday Prep & Storage Essentials</h3>
+          <p>Space-saving food containers, compact blenders, and practical tools that speed up weeknight meals.</p>
+        </div>
+        <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">Check Price</a>
+      </article>
+    </div>
+
+    <!-- EVERYDAY ESSENTIALS -->
+    <div class="section-title" id="essentials">
+      <h2>Everyday Essentials</h2>
+      <span>Personal care, pets & outdoor gear</span>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <span class="badge">Personal Care</span>
+          <h3>Skincare & Daily Grooming Kits</h3>
+          <p>Top-rated cleansers, moisturizers, and grooming tools built for simple daily routines.</p>
+        </div>
+        <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">Check Price</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge">Pets</span>
+          <h3>Pet Seat Covers & Grooming Gear</h3>
+          <p>Keep car seats hair-free and pets comfortable during vet visits, errands, and road trips.</p>
+        </div>
+        <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">View Deals</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge">Outdoor</span>
+          <h3>Portable Coolers & LED Flashlights</h3>
+          <p>Durable gear for weekend camping, tailgating, power outages, and emergency car kits.</p>
+        </div>
+        <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">Check Price</a>
+      </article>
+    </div>
+
+    <!-- REQUIRED TRUST & NETWORK REVIEW PAGES -->
+    <section class="info-section" id="about">
+      <h2>About DailyUS Picks</h2>
+      <p>DailyUS Picks is an independent product guide created to help US shoppers discover practical cars, auto accessories, everyday tech, home upgrades, and personal essentials. We organize products into straightforward categories so visitors can compare options and connect directly with trusted suppliers and brands.</p>
+    </section>
+
+    <section class="info-section" id="disclosure">
+      <h2>Affiliate Disclosure</h2>
+      <p>DailyUS Picks participates in affiliate marketing programs. This means when you click certain links or use promo codes on our site and make a purchase or request a quote, we may receive a small commission from the merchant at no additional cost to you.</p>
+    </section>
+
+    <section class="info-section" id="privacy">
+      <h2>Privacy Policy & Terms of Service</h2>
+      <p>We do not collect payment information or process orders directly. When you click an external link, you are taken to the supplier's or partner's website, which operates under its own privacy policy, shipping terms, and return rules.</p>
+      <p>Prices, promo codes, and product availability are subject to change by each merchant without notice. Always confirm final pricing and terms on the merchant's checkout page.</p>
+    </section>
+
+    <section class="info-section" id="contact">
+      <h2>Contact Us</h2>
+      <p>Have a question, partnership inquiry, or broken link to report? Reach out at <strong>hello@example.com</strong> (replace with your real email before applying to affiliate networks).</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>&copy; 2026 DailyUS Picks. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#disclosure">Affiliate Disclosure</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
