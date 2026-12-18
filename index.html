@@ -83,9 +83,29 @@
     .hero h1 { font-size: clamp(1.6rem, 3.5vw, 2.3rem); margin-bottom: 10px; }
     .hero p {
       max-width: 640px;
-      margin: 0 auto;
+      margin: 0 auto 20px;
       color: #d0d5dd;
       font-size: 1rem;
+    }
+
+    .search-wrap {
+      max-width: 540px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .search-input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid #d0d5dd;
+      font-size: 0.98rem;
+      outline: none;
+      color: var(--text);
+      background: #fff;
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.25);
     }
 
     main {
@@ -94,8 +114,22 @@
       padding: 12px 18px 48px;
     }
 
+    .no-results {
+      display: none;
+      text-align: center;
+      padding: 32px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 24px;
+      color: var(--muted);
+    }
+
+    .category-block {
+      margin-top: 34px;
+    }
     .section-title {
-      margin: 34px 0 14px;
+      margin-bottom: 14px;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
@@ -171,6 +205,7 @@
     }
     .info-section h2 { font-size: 1.15rem; margin-bottom: 8px; }
     .info-section p { font-size: 0.92rem; color: var(--muted); margin-bottom: 8px; }
+    .info-section a { color: var(--accent); text-decoration: none; font-weight: 600; }
 
     footer {
       background: #101828;
@@ -218,155 +253,176 @@
   <section class="hero">
     <h1>Practical Picks for US Drivers, Homes & Daily Life</h1>
     <p>Independent guides, curated deals, and promo codes for cars, auto gear, everyday tech, and home essentials trusted by US shoppers.</p>
+    <div class="search-wrap">
+      <input
+        type="search"
+        id="searchInput"
+        class="search-input"
+        placeholder="Search cars, dash cams, chargers, tumblers, pets..."
+        aria-label="Search products"
+      />
+    </div>
   </section>
 
   <main>
 
+    <div id="noResults" class="no-results">
+      No matching picks found. Try another keyword like <strong>dash cam</strong>, <strong>OBD2</strong>, or <strong>charger</strong>.
+    </div>
+
     <!-- CARS & AUTO -->
-    <div class="section-title" id="cars">
-      <h2>Cars & Auto</h2>
-      <span>Buying tools, parts & daily driving gear</span>
-    </div>
-    <div class="grid">
-      <article class="card">
-        <div>
-          <span class="badge">Car Buying</span>
-          <h3>Compare Used Cars & Trade-In Values</h3>
-          <p>Check local US dealer pricing, vehicle history estimates, and instant trade-in quotes before you buy.</p>
-        </div>
-        <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">Check Prices</a>
-      </article>
+    <section class="category-block" id="cars">
+      <div class="section-title">
+        <h2>Cars & Auto</h2>
+        <span>Buying tools, parts & daily driving gear</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <span class="badge">Car Buying</span>
+            <h3>Compare Used Cars & Trade-In Values</h3>
+            <p>Check local US dealer pricing, vehicle history estimates, and instant trade-in quotes before you buy.</p>
+          </div>
+          <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">Check Prices</a>
+        </article>
 
-      <article class="card">
-        <div>
-          <span class="badge">Driving Gear</span>
-          <h3>4K Dash Cams & Parking Protection</h3>
-          <p>Clear day-and-night video recording for daily commutes, highway driving, and insurance peace of mind.</p>
-          <div class="code-box">Promo Code: <strong>SAVE10</strong> (update when approved)</div>
-        </div>
-        <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">View Deals</a>
-      </article>
+        <article class="card">
+          <div>
+            <span class="badge">Driving Gear</span>
+            <h3>4K Dash Cams & Parking Protection</h3>
+            <p>Clear day-and-night video recording for daily commutes, highway driving, and insurance peace of mind.</p>
+            <div class="code-box">Promo Code: <strong>SAVE10</strong> (update when approved)</div>
+          </div>
+          <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">View Deals</a>
+        </article>
 
-      <article class="card">
-        <div>
-          <span class="badge">Emergency Kit</span>
-          <h3>Portable Jump Starters & Tire Inflators</h3>
-          <p>Compact glove-box tools that jump-start dead batteries, top off tires, and double as USB power banks.</p>
-        </div>
-        <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">Check Price</a>
-      </article>
+        <article class="card">
+          <div>
+            <span class="badge">Emergency Kit</span>
+            <h3>Portable Jump Starters & Tire Inflators</h3>
+            <p>Compact glove-box tools that jump-start dead batteries, top off tires, and double as USB power banks.</p>
+          </div>
+          <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">Check Price</a>
+        </article>
 
-      <article class="card">
-        <div>
-          <span class="badge">Parts & Tools</span>
-          <h3>OBD2 Scanners & Car Care Kits</h3>
-          <p>Read check-engine codes at home and keep paint and interiors clean with beginner-friendly detailing kits.</p>
-        </div>
-        <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">Browse Gear</a>
-      </article>
-    </div>
+        <article class="card">
+          <div>
+            <span class="badge">Parts & Tools</span>
+            <h3>OBD2 Scanners & Car Care Kits</h3>
+            <p>Read check-engine codes at home and keep paint and interiors clean with beginner-friendly detailing kits.</p>
+          </div>
+          <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">Browse Gear</a>
+        </article>
+      </div>
+    </section>
 
     <!-- DAILY TECH -->
-    <div class="section-title" id="tech">
-      <h2>Daily Tech</h2>
-      <span>Charging, audio & travel accessories</span>
-    </div>
-    <div class="grid">
-      <article class="card">
-        <div>
-          <span class="badge">Charging</span>
-          <h3>Fast USB-C Cables & Power Banks</h3>
-          <p>Reliable portable chargers and braided cables built to keep phones and laptops powered all day.</p>
-        </div>
-        <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">Check Price</a>
-      </article>
+    <section class="category-block" id="tech">
+      <div class="section-title">
+        <h2>Daily Tech</h2>
+        <span>Charging, audio & travel accessories</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <span class="badge">Charging</span>
+            <h3>Fast USB-C Cables & Power Banks</h3>
+            <p>Reliable portable chargers and braided cables built to keep phones and laptops powered all day.</p>
+          </div>
+          <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">Check Price</a>
+        </article>
 
-      <article class="card">
-        <div>
-          <span class="badge">Audio</span>
-          <h3>Wireless Earbuds & Car Bluetooth Adapters</h3>
-          <p>Hands-free calling, workout audio, and easy wireless upgrades for older car stereos.</p>
-        </div>
-        <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">View Deals</a>
-      </article>
+        <article class="card">
+          <div>
+            <span class="badge">Audio</span>
+            <h3>Wireless Earbuds & Car Bluetooth Adapters</h3>
+            <p>Hands-free calling, workout audio, and easy wireless upgrades for older car stereos.</p>
+          </div>
+          <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">View Deals</a>
+        </article>
 
-      <article class="card">
-        <div>
-          <span class="badge">Phone Mounts</span>
-          <h3>MagSafe & Dashboard Phone Mounts</h3>
-          <p>Sturdy one-hand phone holders for safer GPS navigation on rough roads and daily commutes.</p>
-        </div>
-        <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">Check Price</a>
-      </article>
-    </div>
+        <article class="card">
+          <div>
+            <span class="badge">Phone Mounts</span>
+            <h3>MagSafe & Dashboard Phone Mounts</h3>
+            <p>Sturdy one-hand phone holders for safer GPS navigation on rough roads and daily commutes.</p>
+          </div>
+          <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">Check Price</a>
+        </article>
+      </div>
+    </section>
 
     <!-- HOME & KITCHEN -->
-    <div class="section-title" id="home">
-      <h2>Home & Kitchen</h2>
-      <span>Work-from-home & daily comfort</span>
-    </div>
-    <div class="grid">
-      <article class="card">
-        <div>
-          <span class="badge">Drinkware</span>
-          <h3>Insulated Tumblers & Travel Mugs</h3>
-          <p>Keep coffee hot and water ice-cold through long drives, gym sessions, and office hours.</p>
-        </div>
-        <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">Check Price</a>
-      </article>
+    <section class="category-block" id="home">
+      <div class="section-title">
+        <h2>Home & Kitchen</h2>
+        <span>Work-from-home & daily comfort</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <span class="badge">Drinkware</span>
+            <h3>Insulated Tumblers & Travel Mugs</h3>
+            <p>Keep coffee hot and water ice-cold through long drives, gym sessions, and office hours.</p>
+          </div>
+          <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">Check Price</a>
+        </article>
 
-      <article class="card">
-        <div>
-          <span class="badge">Workspace</span>
-          <h3>Desk Organizers & Ergonomic Support</h3>
-          <p>Simple lighting, cable trays, and lumbar cushions designed for comfortable home offices.</p>
-        </div>
-        <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">View Deals</a>
-      </article>
+        <article class="card">
+          <div>
+            <span class="badge">Workspace</span>
+            <h3>Desk Organizers & Ergonomic Support</h3>
+            <p>Simple lighting, cable trays, and lumbar cushions designed for comfortable home offices.</p>
+          </div>
+          <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">View Deals</a>
+        </article>
 
-      <article class="card">
-        <div>
-          <span class="badge">Kitchen</span>
-          <h3>Everyday Prep & Storage Essentials</h3>
-          <p>Space-saving food containers, compact blenders, and practical tools that speed up weeknight meals.</p>
-        </div>
-        <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">Check Price</a>
-      </article>
-    </div>
+        <article class="card">
+          <div>
+            <span class="badge">Kitchen</span>
+            <h3>Everyday Prep & Storage Essentials</h3>
+            <p>Space-saving food containers, compact blenders, and practical tools that speed up weeknight meals.</p>
+          </div>
+          <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">Check Price</a>
+        </article>
+      </div>
+    </section>
 
     <!-- EVERYDAY ESSENTIALS -->
-    <div class="section-title" id="essentials">
-      <h2>Everyday Essentials</h2>
-      <span>Personal care, pets & outdoor gear</span>
-    </div>
-    <div class="grid">
-      <article class="card">
-        <div>
-          <span class="badge">Personal Care</span>
-          <h3>Skincare & Daily Grooming Kits</h3>
-          <p>Top-rated cleansers, moisturizers, and grooming tools built for simple daily routines.</p>
-        </div>
-        <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">Check Price</a>
-      </article>
+    <section class="category-block" id="essentials">
+      <div class="section-title">
+        <h2>Everyday Essentials</h2>
+        <span>Personal care, pets & outdoor gear</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <span class="badge">Personal Care</span>
+            <h3>Skincare & Daily Grooming Kits</h3>
+            <p>Top-rated cleansers, moisturizers, and grooming tools built for simple daily routines.</p>
+          </div>
+          <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">Check Price</a>
+        </article>
 
-      <article class="card">
-        <div>
-          <span class="badge">Pets</span>
-          <h3>Pet Seat Covers & Grooming Gear</h3>
-          <p>Keep car seats hair-free and pets comfortable during vet visits, errands, and road trips.</p>
-        </div>
-        <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">View Deals</a>
-      </article>
+        <article class="card">
+          <div>
+            <span class="badge">Pets</span>
+            <h3>Pet Seat Covers & Grooming Gear</h3>
+            <p>Keep car seats hair-free and pets comfortable during vet visits, errands, and road trips.</p>
+          </div>
+          <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">View Deals</a>
+        </article>
 
-      <article class="card">
-        <div>
-          <span class="badge">Outdoor</span>
-          <h3>Portable Coolers & LED Flashlights</h3>
-          <p>Durable gear for weekend camping, tailgating, power outages, and emergency car kits.</p>
-        </div>
-        <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">Check Price</a>
-      </article>
-    </div>
+        <article class="card">
+          <div>
+            <span class="badge">Outdoor</span>
+            <h3>Portable Coolers & LED Flashlights</h3>
+            <p>Durable gear for weekend camping, tailgating, power outages, and emergency car kits.</p>
+          </div>
+          <a class="btn" href="#" target="_blank" rel="nofollow sponsored noopener">Check Price</a>
+        </article>
+      </div>
+    </section>
 
     <!-- REQUIRED TRUST & NETWORK REVIEW PAGES -->
     <section class="info-section" id="about">
@@ -387,7 +443,7 @@
 
     <section class="info-section" id="contact">
       <h2>Contact Us</h2>
-      <p>Have a question, partnership inquiry, or broken link to report? Reach out at <strong>hello@example.com</strong> (replace with your real email before applying to affiliate networks).</p>
+      <p>Have a question, partnership inquiry, or broken link to report? Reach out at <a href="mailto:usdailypicks@gmail.com">usdailypicks@gmail.com</a>.</p>
     </section>
 
   </main>
@@ -403,6 +459,34 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const categories = document.querySelectorAll('.category-block');
+    const noResults = document.getElementById('noResults');
+
+    searchInput.addEventListener('input', function () {
+      const query = this.value.trim().toLowerCase();
+      let totalVisible = 0;
+
+      categories.forEach(category => {
+        const cards = category.querySelectorAll('.card');
+        let visibleInCat = 0;
+
+        cards.forEach(card => {
+          const text = card.textContent.toLowerCase();
+          const match = text.includes(query);
+          card.style.display = match ? 'flex' : 'none';
+          if (match) visibleInCat++;
+        });
+
+        category.style.display = visibleInCat > 0 ? 'block' : 'none';
+        totalVisible += visibleInCat;
+      });
+
+      noResults.style.display = (query !== '' && totalVisible === 0) ? 'block' : 'none';
+    });
+  </script>
 
 </body>
 </html>
